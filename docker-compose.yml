@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: my_database
+    ports:
+      - '5432:5432'
+  spark:
+    image: bitnami/spark:latest
+    ports:
+      - '8080:8080'
+      - '7077:7077'
+    environment:
+      SPARK_MODE: master
+  jupyter:
+    image: jupyter/scipy-notebook:latest
+    ports:
+      - '8888:8888'
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    environment:
+      JUPYTER_TOKEN: 'your_token_here'
+    command: start-notebook.sh --NotebookApp.token='your_token_here'
