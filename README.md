@@ -26,6 +26,7 @@ data-engineering-pipeline/
 ```bash
 git clone https://github.com/akshayytondak/data-engineering-pipeline.git
 cd data-engineering-pipeline
+cp .env.example .env          # then set your own password and token
 docker compose up -d          # starts PostgreSQL (5432), Spark (8080/7077), Jupyter (8888)
 pip install -r requirements.txt
 ```
@@ -36,7 +37,7 @@ pip install -r requirements.txt
 | Jupyter | http://localhost:8888 |
 | PostgreSQL | localhost:5432 |
 
-> 🔐 The passwords and token in `docker-compose.yml` are local-only placeholders. Change them before using real data.
+> 🔐 Credentials are read from a local `.env` file (ignored by Git). Never commit real passwords or tokens.
 
 ## 🧰 Tech stack
 pandas · PySpark · SQLAlchemy · Apache Airflow · pytest · Docker Compose
